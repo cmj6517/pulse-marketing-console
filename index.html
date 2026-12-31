@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PULSE // 통합 마케팅 모니터링</title>
+  <meta name="description" content="PULSE — 3D 키워드 토러스와 AI 추천 지구본으로 보는 통합 마케팅 모니터링 콘솔 (데모 · 시뮬레이션 데이터)">
+  <meta name="theme-color" content="#050b14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050b14'/%3E%3Cpath d='M10 34h10l6-16 8 28 7-20 5 8h8' fill='none' stroke='%2300e5b4' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+  <!-- 순위 변동 티커 -->
+  <div class="ticker-bar" aria-label="순위 변동 티커">
+    <span class="ticker-tag">순위 변동</span>
+    <div class="ticker-mask">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+  </div>
+
+  <!-- 상단 헤더 -->
+  <header class="topbar">
+    <button id="menuBtn" class="icon-btn menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <a class="logo-link" href="#/monitoring" aria-label="PULSE 홈">
+      <span class="logo">Pulse<span class="logo-dot">.</span></span>
+    </a>
+    <span class="topbar-title">// 통합 마케팅 모니터링</span>
+    <div class="brand-switch">
+      <select id="brandSelect" class="brand-select" aria-label="브랜드 선택"></select>
+      <button id="brandAddBtn" class="btn-ghost" type="button">＋ 새 브랜드</button>
+      <button id="brandDelBtn" class="btn-ghost danger hidden" type="button" title="선택한 사용자 브랜드 삭제">삭제</button>
+    </div>
+    <span class="badge-demo" id="demoBadge" title="모든 수치는 실제 크롤링이 아닌 시뮬레이션 데이터입니다">데모 · 시뮬레이션 데이터</span>
+    <div class="top-chips" id="topChips" aria-label="요약 지표"></div>
+  </header>
+
+  <div class="shell">
+    <!-- 좌측 사이드바 (모바일 드로어) -->
+    <aside id="sidebar" class="sidebar" aria-label="주 메뉴">
+      <nav class="side-nav">
+        <div class="nav-sec">
+          <div class="nav-label">일반</div>
+          <button class="nav-item" type="button" data-view="dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>대시보드</span>
+          </button>
+          <button class="nav-item" type="button" data-view="recordings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+            <span>녹음 기록</span>
+          </button>
+          <button class="nav-item" type="button" data-view="notices">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <span>공지사항</span>
+          </button>
+        </div>
+        <div class="nav-sec">
+          <div class="nav-label">성과 분석 <span class="nav-count">6</span></div>
+          <button class="nav-item" type="button" data-view="monitoring">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>마케팅 모니터링</span>
+            <span class="nav-new">LIVE</span>
+          </button>
+          <button class="nav-item" type="button" data-view="seo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>SEO 분석</span>
+          </button>
+          <button class="nav-item" type="button" data-view="geo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/></svg>
+            <span>GEO 분석 (AI 추천)</span>
+          </button>
+          <button class="nav-item" type="button" data-view="keywords">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+            <span>키워드 분석</span>
+          </button>
+          <button class="nav-item" type="button" data-view="place">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>네이버 플레이스</span>
+          </button>
+          <button class="nav-item" type="button" data-view="cafe">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>맘카페 분석</span>
+          </button>
+        </div>
+        <div class="nav-sec">
+          <div class="nav-label">바이럴 운영 <span class="nav-count">5</span></div>
+          <button class="nav-item" type="button" data-view="campaigns">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="20" x2="6" y2="12"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="9"/></svg>
+            <span>마케팅 현황</span>
+          </button>
+          <button class="nav-item" type="button" data-view="docs">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 15 11 17 15 13"/></svg>
+            <span>문서 검수</span>
+            <span class="nav-badge" id="docBadge"></span>
+          </button>
+          <button class="nav-item" type="button" data-view="gen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+            <span>글 AI 빠르게 제작</span>
+          </button>
+          <button class="nav-item" type="button" data-view="queue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg>
+            <span>작업 대기열</span>
+          </button>
+          <button class="nav-item" type="button" data-view="sync">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg>
+            <span>동기화</span>
+          </button>
+        </div>
+      </nav>
+      <div class="side-foot">
+        <div class="side-user">
+          <span class="avatar" aria-hidden="true">MJ</span>
+          <div class="side-user-txt">
+            <b>최명재</b>
+            <span>관리자 · 데모 모드</span>
+          </div>
+        </div>
+        <div class="side-foot-btns">
+          <button class="sidefoot-btn" type="button" data-foot="logout">로그아웃</button>
+          <button class="sidefoot-btn" type="button" data-foot="perm">권한</button>
+        </div>
+      </div>
+    </aside>
+    <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+    <!-- 메인 뷰 -->
+    <main id="main" class="main" tabindex="-1"></main>
+  </div>
+
+  <!-- 토스트 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- 새 브랜드 등록 모달 -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">＋ 새 브랜드 등록</h2>
+      <p>브랜드명만 입력해도 전용 콘솔이 만들어집니다. 입력값은 이 브라우저(localStorage)에만 저장돼요.</p>
+      <form id="brandForm" novalidate>
+        <div class="field">
+          <label for="bmName">브랜드명 <span class="req">*</span></label>
+          <input id="bmName" name="name" type="text" maxlength="30" placeholder="예: 문래 치과의원" autocomplete="off" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="bmIndustry">업종</label>
+            <input id="bmIndustry" name="industry" type="text" maxlength="24" placeholder="예: 치과" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="bmRegion">지역</label>
+            <input id="bmRegion" name="region" type="text" maxlength="24" placeholder="예: 서울 문래역" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="bmKeywords">핵심 키워드 <span class="hint">쉼표 또는 줄바꿈으로 구분 · 비워두면 자동 생성</span></label>
+          <textarea id="bmKeywords" name="keywords" placeholder="문래역 치과, 임플란트, 치아교정, 앞니 라미네이트"></textarea>
+        </div>
+        <div class="form-err" id="bmErr" role="alert"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="bmCancel">취소</button>
+          <button type="submit" class="btn btn-primary">콘솔 만들기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/torus.js"></script>
+  <script src="assets/globe.js"></script>
+  <script src="assets/charts.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
